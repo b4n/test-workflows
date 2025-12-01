@@ -1,0 +1,30 @@
+name: Workflow test
+on:
+  push:
+    branches:
+      - master
+    tags:
+      - '[0-9]**'
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  linux:
+    name: Linux Workflow
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Something important
+        run: echo "Hello, world"
+
+      - name: Conditional on tags
+        id: tag-condition
+        # Only sign artifacts on tags
+        if: startsWith(github.ref, 'refs/tags/')
+        run: echo "${{ github.ref }} just tagged
+
+      - name: Conditional on previous success
+        if: steps.tag-condition.outcome == 'success'
+        run: echo "Tagging succeeded"
