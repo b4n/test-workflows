@@ -9,6 +9,11 @@ on:
     branches:
       - master
   workflow_dispatch:
+    inputs:
+      run_conditional:
+        description: 'Run the conditional steps'
+        required: true
+        type: boolean
 
 jobs:
   linux:
@@ -22,7 +27,7 @@ jobs:
       - name: Conditional on tags
         id: tag-condition
         # Only sign artifacts on tags
-        if: startsWith(github.ref, 'refs/tags/')
+        if: inputs.run_conditional || startsWith(github.ref, 'refs/tags/')
         run: echo "${{ github.ref }} just tagged"
 
       - name: Conditional on previous success
